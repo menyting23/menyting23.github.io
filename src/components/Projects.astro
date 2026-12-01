@@ -1,0 +1,36 @@
+---
+import { socials } from '../config';
+import { getProjects } from '../lib/projects';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = await getProjects();
+const showPlaceholder = projects.length < 3;
+const profile = socials.github ? `https://github.com/${socials.github}` : '';
+---
+
+<section class="section section--alt" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 class="section-title" id="projects-title">Projects</h2>
+    <p class="section-lead">Things I've built: personal projects, experiments, and tools.</p>
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+      {
+        showPlaceholder && (
+          <div class="card card--placeholder">
+            <div class="card-body">
+              <h3>More projects coming soon</h3>
+              <p class="card-desc">
+                I'm adding ML and data engineering projects to GitHub. Check back soon, or follow along.
+              </p>
+              {profile && (
+                <a class="text-link" href={profile} target="_blank" rel="noopener noreferrer">
+                  github.com/{socials.github} →
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

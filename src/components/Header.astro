@@ -1,0 +1,36 @@
+---
+import { site } from '../config';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label={`${site.name}, back to top`}>
+      <span class="brand-mark" aria-hidden="true">{site.initials}</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+      <span class="icon-sun"><Icon name="sun" /></span>
+      <span class="icon-moon"><Icon name="moon" /></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const root = document.documentElement;
+  const sync = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    sync();
+  });
+</script>

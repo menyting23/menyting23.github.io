@@ -1,0 +1,24 @@
+---
+import { site } from '../config';
+import Icon from './Icon.astro';
+import Socials from './Socials.astro';
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="avatar" aria-hidden="true">{site.initials}</div>
+    <div class="hero-copy">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>{site.name}</h1>
+      <p class="headline">{site.headline}</p>
+      <p class="subline">{site.subline}</p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="#projects">
+          <span>View projects</span>
+          <Icon name="arrow" />
+        </a>
+        <Socials />
+      </div>
+    </div>
+  </div>
+</section>

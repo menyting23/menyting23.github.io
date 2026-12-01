@@ -1,0 +1,12 @@
+---
+import { site } from '../config';
+import Socials from './Socials.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {site.name}</p>
+    <Socials variant="icons" />
+  </div>
+</footer>

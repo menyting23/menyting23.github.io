@@ -1,0 +1,34 @@
+---
+import { socials } from '../config';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'buttons' | 'icons';
+}
+const { variant = 'buttons' } = Astro.props;
+
+const links = [
+  socials.github && { name: 'github', label: 'GitHub', href: `https://github.com/${socials.github}` },
+  socials.gitlab && { name: 'gitlab', label: 'GitLab', href: `https://gitlab.com/${socials.gitlab}` },
+  socials.linkedin && { name: 'linkedin', label: 'LinkedIn', href: socials.linkedin },
+].filter(Boolean) as { name: 'github' | 'gitlab' | 'linkedin'; label: string; href: string }[];
+---
+
+<ul class:list={['socials', `socials--${variant}`]}>
+  {
+    links.map((l) => (
+      <li>
+        <a
+          class:list={[variant === 'buttons' ? 'button button--ghost' : 'icon-link']}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={variant === 'icons' ? l.label : undefined}
+        >
+          <Icon name={l.name} size={variant === 'icons' ? 20 : 18} />
+          {variant === 'buttons' && <span>{l.label}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>

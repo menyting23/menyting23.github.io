@@ -1,0 +1,46 @@
+---
+import { skills, spokenLanguages } from '../config';
+---
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 class="section-title" id="skills-title">Skills</h2>
+    <div class="skills-grid">
+      {
+        skills.map((group) => (
+          <div class="skill-group">
+            <h3>{group.title}</h3>
+            <ul class="chips">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {group.tools && (
+              <>
+                <p class="chips-label">Tools</p>
+                <ul class="chips chips--accent">
+                  {group.tools.map((tool) => (
+                    <li>{tool}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        ))
+      }
+    </div>
+    <div class="languages">
+      <h3>Languages</h3>
+      <ul>
+        {
+          spokenLanguages.map((l) => (
+            <li>
+              <span class="lang-name">{l.name}</span>
+              <span class="lang-level">{l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
