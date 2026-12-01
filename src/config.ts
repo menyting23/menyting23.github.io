@@ -12,8 +12,7 @@ export const site = {
   /** Hero statement. Wrap words in *asterisks* to set them in italic serif. */
   statement: 'Turning messy data into *decisions* businesses can *act on*.',
   bio: [
-    'Menila Ting is a machine learning and data engineer who turns messy data into decisions businesses can act on. Whether working with network logs, image datasets, or production ML pipelines, she builds the systems and dashboards that make data useful.',
-    'Over six years, she has shipped ML solutions at an AI startup and at Cisco, including an AI Ops chatbot and an ML model for security operations. She is currently pursuing an MSc in Business Analytics at NUS and is seeking roles in AI/ML engineering, research, and data engineering.',
+    "Hi, I'm Menila, a machine learning engineer and data practitioner currently pursuing an MSc in Business Analytics at NUS. Over six years, I've built and shipped ML systems at an AI startup and at Cisco, from CI/CD pipelines for model deployment to an AI Ops chatbot and an ML model for security operations. I also enjoy turning messy data, like network logs and image datasets, into dashboards and decisions that businesses can act on. I'm looking for AI/ML/Data engineering roles where I can connect solid engineering with real business impact.",
   ],
   description:
     'Menila Ting: machine learning and data engineer. Projects, skills, and links to GitHub and LinkedIn.',
@@ -119,10 +118,13 @@ export const featured: FeaturedProject[] = [
   },
 ];
 
+/** Number of projects shown on the home page; all of them are on /projects. */
+export const homeProjectCount = 3;
+
 /** Also list other public repos automatically (newest first), after the featured ones. */
 export const autoInclude = {
   enabled: true,
-  limit: 6,
+  limit: 50,
   exclude: ['menyting23.github.io'], // repo names to never show
   includeForks: false,
 };

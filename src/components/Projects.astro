@@ -1,36 +1,33 @@
 ---
-import { socials } from '../config';
+import { homeProjectCount } from '../config';
 import { getProjects } from '../lib/projects';
 import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
 
-const projects = await getProjects();
-const showPlaceholder = projects.length < 3;
-const profile = socials.github ? `https://github.com/${socials.github}` : '';
+const all = await getProjects();
+const shown = all.slice(0, homeProjectCount);
+const placeholders = Math.max(0, homeProjectCount - shown.length);
 ---
 
 <section class="section section--tint" id="projects" aria-labelledby="projects-title">
   <div class="container split split--wide">
     <div class="split-aside">
-      <h2 class="label label--lg" id="projects-title">Selected<br />projects</h2>
+      <h2 class="label label--lg" id="projects-title">Project<br />library</h2>
       <span class="rule" aria-hidden="true"></span>
       <p class="aside-text">Personal builds and experiments, pulled live from GitHub.</p>
-      {
-        profile && (
-          <a class="link-arrow label label--accent" href={profile} target="_blank" rel="noopener noreferrer">
-            View all on GitHub <Icon name="arrow" size={14} />
-          </a>
-        )
-      }
+      <a class="button button--solid gallery-all" href="/projects/">
+        <span>View all ({all.length})</span>
+        <Icon name="arrow" size={16} />
+      </a>
     </div>
 
     <div class="works">
-      {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+      {shown.map((project, i) => <ProjectCard project={project} index={i} />)}
       {
-        showPlaceholder && (
+        Array.from({ length: placeholders }, (_, i) => (
           <div class="work work--soon">
             <header class="work-head">
-              <span class="work-num">{String(projects.length + 1).padStart(2, '0')}</span>
+              <span class="work-num">{String(shown.length + i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 class="work-title">Coming soon</h3>
                 <p class="work-kind">ML & data engineering</p>
@@ -42,7 +39,7 @@ const profile = socials.github ? `https://github.com/${socials.github}` : '';
               </p>
             </div>
           </div>
-        )
+        ))
       }
     </div>
   </div>
