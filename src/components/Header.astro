@@ -20,9 +20,8 @@ const [first, second] = site.initials.split('');
         {
           socials.github && (
             <li>
-              <a href={`https://github.com/${socials.github}`} target="_blank" rel="noopener noreferrer">
-                <Icon name="github" size={15} />
-                <span>GitHub</span>
+              <a href={`https://github.com/${socials.github}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <Icon name="github" size={18} />
               </a>
             </li>
           )
@@ -30,9 +29,8 @@ const [first, second] = site.initials.split('');
         {
           socials.linkedin && (
             <li>
-              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
-                <Icon name="linkedin" size={15} />
-                <span>LinkedIn</span>
+              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <Icon name="linkedin" size={18} />
               </a>
             </li>
           )
