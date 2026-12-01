@@ -4,68 +4,76 @@ import Icon from './Icon.astro';
 
 interface Props {
   project: Project;
+  index: number;
 }
-const { project: p } = Astro.props;
+const { project: p, index } = Astro.props;
 
-const updated = p.updatedAt
-  ? new Date(p.updatedAt).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
-  : '';
+const num = String(index + 1).padStart(2, '0');
+const year = p.updatedAt ? new Date(p.updatedAt).getFullYear() : '';
 const codeIcon = p.source === 'gitlab' ? 'gitlab' : p.source === 'github' ? 'github' : 'code';
 const codeLabel = p.source === 'gitlab' ? 'GitLab' : p.source === 'github' ? 'GitHub' : 'Code';
+const href = p.demo || p.url;
 ---
 
-<article class:list={['card', { 'card--image': p.image }]}>
-  {
-    p.image && (
-      <a class="card-media" href={p.demo || p.url} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
-        <img src={p.image} alt="" loading="lazy" decoding="async" width="1280" height="800" />
-      </a>
-    )
-  }
-  <div class="card-body">
-    <div class="card-head">
-      <h3>{p.title}</h3>
-      {
-        p.stars !== null && p.stars > 0 && (
-          <span class="stars" title={`${p.stars} stars`}>
-            <Icon name="star" size={14} />
-            {p.stars}
-          </span>
-        )
-      }
+<article class="work">
+  <header class="work-head">
+    <span class="work-num">{num}</span>
+    <div>
+      <h3 class="work-title">{p.title}</h3>
+      {p.kind && <p class="work-kind">{p.kind}</p>}
     </div>
-    {p.description && <p class="card-desc">{p.description}</p>}
     {
-      p.tags.length > 0 && (
-        <ul class="tags" aria-label="Technologies">
-          {p.tags.slice(0, 5).map((t) => (
-            <li>{t}</li>
-          ))}
-        </ul>
+      p.stars !== null && p.stars > 0 && (
+        <span class="work-stars" title={`${p.stars} stars`}>
+          <Icon name="star" size={13} />
+          {p.stars}
+        </span>
       )
     }
-    <div class="card-foot">
-      <div class="card-links">
-        {
-          p.demo && (
-            <a class="button button--small button--primary" href={p.demo} target="_blank" rel="noopener noreferrer">
-              <Icon name="external" size={15} />
-              <span>Live demo</span>
-              <span class="sr-only">of {p.title}</span>
-            </a>
-          )
-        }
-        {
-          p.url && (
-            <a class="button button--small button--ghost" href={p.url} target="_blank" rel="noopener noreferrer">
-              <Icon name={codeIcon} size={15} />
-              <span>{codeLabel}</span>
-              <span class="sr-only">repository for {p.title}</span>
-            </a>
-          )
-        }
-      </div>
-      {updated && <span class="updated">Updated {updated}</span>}
-    </div>
-  </div>
+  </header>
+
+  <a class="work-media" href={href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+    {
+      p.image ? (
+        <img src={p.image} alt="" loading="lazy" decoding="async" width="960" height="600" />
+      ) : (
+        <span class="work-placeholder">
+          <span class="work-placeholder-num">{num}</span>
+          <span class="work-placeholder-name">{p.title}</span>
+        </span>
+      )
+    }
+  </a>
+
+  {p.description && <p class="work-desc">{p.description}</p>}
+  {
+    p.tags.length > 0 && (
+      <ul class="work-tags" aria-label="Technologies">
+        {p.tags.slice(0, 5).map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <footer class="work-foot">
+    {
+      p.demo && (
+        <a class="link-arrow" href={p.demo} target="_blank" rel="noopener noreferrer">
+          Live demo<span class="sr-only"> of {p.title}</span>
+          <Icon name="arrow" size={14} />
+        </a>
+      )
+    }
+    {
+      p.url && (
+        <a class="link-arrow link-arrow--muted" href={p.url} target="_blank" rel="noopener noreferrer">
+          <Icon name={codeIcon} size={14} />
+          {codeLabel}
+          <span class="sr-only"> repository for {p.title}</span>
+        </a>
+      )
+    }
+    {year && <span class="work-year">{year}</span>}
+  </footer>
 </article>

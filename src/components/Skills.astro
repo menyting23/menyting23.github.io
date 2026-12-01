@@ -1,46 +1,58 @@
 ---
 import { skills, spokenLanguages } from '../config';
+import Icon from './Icon.astro';
+
+const icons = ['brain', 'database', 'cycle', 'users'] as const;
 ---
 
 <section class="section" id="skills" aria-labelledby="skills-title">
-  <div class="container">
-    <h2 class="section-title" id="skills-title">Skills</h2>
-    <div class="skills-grid">
+  <div class="container split split--wide">
+    <div class="split-aside">
+      <h2 class="label label--lg" id="skills-title">Skills &amp;<br />toolkit</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <div class="languages">
+        <p class="label">
+          <Icon name="globe" size={14} /> Languages
+        </p>
+        <ul>
+          {
+            spokenLanguages.map((l) => (
+              <li>
+                <span>{l.name}</span>
+                <span class="lang-level">{l.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="skills">
       {
-        skills.map((group) => (
-          <div class="skill-group">
-            <h3>{group.title}</h3>
+        skills.map((group, i) => (
+          <div class="skill">
+            <div class="skill-head">
+              <span class="skill-icon">
+                <Icon name={icons[i % icons.length]} size={18} />
+              </span>
+              <span class="work-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="skill-title">{group.title}</h3>
+            </div>
             <ul class="chips">
               {group.items.map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
             {group.tools && (
-              <>
-                <p class="chips-label">Tools</p>
-                <ul class="chips chips--accent">
-                  {group.tools.map((tool) => (
-                    <li>{tool}</li>
-                  ))}
-                </ul>
-              </>
+              <ul class="chips chips--solid" aria-label="Tools">
+                {group.tools.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
             )}
           </div>
         ))
       }
-    </div>
-    <div class="languages">
-      <h3>Languages</h3>
-      <ul>
-        {
-          spokenLanguages.map((l) => (
-            <li>
-              <span class="lang-name">{l.name}</span>
-              <span class="lang-level">{l.level}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>

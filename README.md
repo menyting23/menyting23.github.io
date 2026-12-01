@@ -10,7 +10,9 @@ Everything lives in [`src/config.ts`](src/config.ts):
 
 | What | Where |
 | --- | --- |
-| Name, headline, bio | `site` |
+| Name, headline, hero statement, bio | `site` (wrap words in `*asterisks*` in `statement` for green italics) |
+| Stats strip under the hero | `stats` |
+| "How I work" steps | `process` |
 | GitHub / GitLab / LinkedIn links | `socials` (set `gitlab` to a username to enable it) |
 | Skills and spoken languages | `skills`, `spokenLanguages` |
 | Pinned projects (shown first) | `featured` |
@@ -23,6 +25,7 @@ Everything lives in [`src/config.ts`](src/config.ts):
 {
   repo: 'github:menyting23/my-repo',  // or 'gitlab:group/project'
   title: 'My Project',                // optional: overrides the repo name
+  kind: 'Computer vision pipeline',   // optional: subtitle under the title
   description: 'What it does.',       // optional: overrides the repo description
   tags: ['Python', 'PyTorch'],        // optional: overrides language/topics
   demo: 'https://…',                  // optional: falls back to the repo's homepage

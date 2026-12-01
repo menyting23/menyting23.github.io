@@ -1,0 +1,37 @@
+---
+import { socials } from '../config';
+import Icon from './Icon.astro';
+
+const links = [
+  socials.linkedin && { icon: 'linkedin', label: 'LinkedIn', value: 'in/' + socials.linkedin.replace(/\/$/, '').split('/').pop(), href: socials.linkedin },
+  socials.github && { icon: 'github', label: 'GitHub', value: socials.github, href: `https://github.com/${socials.github}` },
+  socials.gitlab && { icon: 'gitlab', label: 'GitLab', value: socials.gitlab, href: `https://gitlab.com/${socials.gitlab}` },
+].filter(Boolean) as { icon: 'linkedin' | 'github' | 'gitlab'; label: string; value: string; href: string }[];
+---
+
+<section class="connect" id="connect" aria-labelledby="connect-title">
+  <div class="container connect-grid">
+    <div>
+      <h2 class="label label--lg" id="connect-title">Let's connect</h2>
+      <span class="rule rule--light" aria-hidden="true"></span>
+      <p class="connect-statement">Let's build something <em>useful</em> with data.</p>
+      <p class="connect-sub">Open to AI/ML engineering, research and data engineering roles.</p>
+    </div>
+    <ul class="connect-links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener noreferrer">
+              <Icon name={l.icon} size={20} />
+              <span>
+                <span class="label">{l.label}</span>
+                <span class="connect-value">{l.value}</span>
+              </span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

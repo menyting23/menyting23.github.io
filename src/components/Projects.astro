@@ -1,6 +1,7 @@
 ---
 import { socials } from '../config';
 import { getProjects } from '../lib/projects';
+import Icon from './Icon.astro';
 import ProjectCard from './ProjectCard.astro';
 
 const projects = await getProjects();
@@ -8,25 +9,37 @@ const showPlaceholder = projects.length < 3;
 const profile = socials.github ? `https://github.com/${socials.github}` : '';
 ---
 
-<section class="section section--alt" id="projects" aria-labelledby="projects-title">
-  <div class="container">
-    <h2 class="section-title" id="projects-title">Projects</h2>
-    <p class="section-lead">Things I've built: personal projects, experiments, and tools.</p>
-    <div class="grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
+<section class="section section--tint" id="projects" aria-labelledby="projects-title">
+  <div class="container split split--wide">
+    <div class="split-aside">
+      <h2 class="label label--lg" id="projects-title">Selected<br />projects</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="aside-text">Personal builds and experiments, pulled live from GitHub.</p>
+      {
+        profile && (
+          <a class="link-arrow label label--accent" href={profile} target="_blank" rel="noopener noreferrer">
+            View all on GitHub <Icon name="arrow" size={14} />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="works">
+      {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
       {
         showPlaceholder && (
-          <div class="card card--placeholder">
-            <div class="card-body">
-              <h3>More projects coming soon</h3>
-              <p class="card-desc">
-                I'm adding ML and data engineering projects to GitHub. Check back soon, or follow along.
+          <div class="work work--soon">
+            <header class="work-head">
+              <span class="work-num">{String(projects.length + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="work-title">Coming soon</h3>
+                <p class="work-kind">ML & data engineering</p>
+              </div>
+            </header>
+            <div class="work-media work-media--soon">
+              <p>
+                New <em>machine learning</em> and <em>data</em> projects are on the way.
               </p>
-              {profile && (
-                <a class="text-link" href={profile} target="_blank" rel="noopener noreferrer">
-                  github.com/{socials.github} →
-                </a>
-              )}
             </div>
           </div>
         )

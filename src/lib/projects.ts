@@ -6,6 +6,7 @@ import { getGitLabRepo, getGitLabUserRepos } from './gitlab';
 export interface Project {
   key: string;
   title: string;
+  kind: string;
   description: string;
   source: 'github' | 'gitlab' | 'local';
   url: string;
@@ -36,6 +37,7 @@ function fromRepo(repo: RepoInfo, overrides: FeaturedProject = {}, pinned = fals
   return {
     key: `${repo.source}:${repo.fullName.toLowerCase()}`,
     title: overrides.title ?? prettify(repo.name),
+    kind: overrides.kind ?? (repo.language ? `${repo.language} project` : 'Repository'),
     description: overrides.description ?? repo.description,
     source: repo.source,
     url: overrides.url ?? repo.url,
@@ -71,6 +73,7 @@ async function load(): Promise<Project[]> {
         return {
           key: `local:${index}`,
           title: f.title ?? 'Untitled project',
+          kind: f.kind ?? '',
           description: f.description ?? '',
           source: 'local',
           url: f.url ?? '',
@@ -92,6 +95,7 @@ async function load(): Promise<Project[]> {
       return {
         key,
         title: f.title ?? prettify(fullName.split('/').pop() ?? fullName),
+        kind: f.kind ?? '',
         description: f.description ?? '',
         source,
         url: f.url ?? `${SOURCE_HOSTS[source]}/${fullName}`,

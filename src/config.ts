@@ -7,7 +7,10 @@ export const site = {
   url: 'https://menyting23.github.io',
   name: 'Menila Ting',
   initials: 'MT',
+  tagline: 'Machine learning · Data engineering',
   headline: 'Machine Learning & Data Engineer',
+  /** Hero statement. Wrap words in *asterisks* to set them in italic serif. */
+  statement: 'Turning messy data into *decisions* businesses can *act on*.',
   subline:
     'MSc Business Analytics @ NUS · Open to AI/ML engineering, research & data engineering roles',
   bio: [
@@ -24,6 +27,22 @@ export const socials = {
   gitlab: '', // e.g. 'your-gitlab-username'. Enables GitLab links and repo fetching.
   linkedin: 'https://www.linkedin.com/in/meny-ting/',
 };
+
+/** Stats strip under the hero. */
+export const stats = [
+  { value: '6+', label: 'Years in ML & data' },
+  { value: '2', label: 'Industry teams · AI startup & Cisco' },
+  { value: 'MSc', label: 'Business Analytics · NUS' },
+];
+
+/** "How I work" steps. */
+export const process = [
+  { title: 'Collect', text: 'Extract logs, images and records from the systems where they live.' },
+  { title: 'Clean & label', text: 'Shape raw data and build labeling workflows that scale.' },
+  { title: 'Model', text: 'Train, evaluate and iterate on ML and deep learning models.' },
+  { title: 'Deploy', text: 'Ship models with CI/CD, infrastructure as code and the cloud.' },
+  { title: 'Decide', text: 'Turn outputs into dashboards stakeholders can act on.' },
+];
 
 export interface SkillGroup {
   title: string;
@@ -96,6 +115,8 @@ export const spokenLanguages = [
 export interface FeaturedProject {
   repo?: `github:${string}/${string}` | `gitlab:${string}/${string}`;
   title?: string;
+  /** Short subtitle, e.g. 'Reading journal web app'. */
+  kind?: string;
   description?: string;
   tags?: string[];
   demo?: string;
@@ -107,6 +128,7 @@ export const featured: FeaturedProject[] = [
   {
     repo: 'github:menyting23/reading-room',
     title: 'The Reading Room',
+    kind: 'Reading journal web app',
     description:
       'A cozy reading journal: track books by status, rate and annotate them, and get recommendations ranked from your own shelf. Runs fully in the browser with export/import backups.',
     tags: ['JavaScript', 'HTML', 'CSS', 'Recommendations'],

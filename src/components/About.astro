@@ -3,10 +3,13 @@ import { site } from '../config';
 ---
 
 <section class="section" id="about" aria-labelledby="about-title">
-  <div class="container about">
-    <h2 class="section-title" id="about-title">About</h2>
-    <div class="prose">
-      {site.bio.map((p) => <p>{p}</p>)}
+  <div class="container split">
+    <div class="split-aside">
+      <h2 class="label label--lg" id="about-title">About</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="about-body">
+      {site.bio.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
     </div>
   </div>
 </section>

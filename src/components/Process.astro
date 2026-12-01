@@ -1,0 +1,23 @@
+---
+import { process } from '../config';
+---
+
+<section class="section section--rule" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="label label--lg" id="process-title">How I work</h2>
+      <span class="head-line" aria-hidden="true"></span>
+    </div>
+    <ol class="process">
+      {
+        process.map((step, i) => (
+          <li>
+            <span class="process-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="label">{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

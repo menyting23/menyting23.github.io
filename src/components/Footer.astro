@@ -6,7 +6,14 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} {site.name}</p>
+    <div class="footer-brand">
+      <span class="footer-mark" aria-hidden="true">{site.initials}</span>
+      <div>
+        <p class="label">{site.name}</p>
+        <p class="footer-role">{site.headline}</p>
+      </div>
+    </div>
+    <p class="footer-copy">© {year} {site.name}</p>
     <Socials variant="icons" />
   </div>
 </footer>
