@@ -11,8 +11,6 @@ Everything lives in [`src/config.ts`](src/config.ts):
 | What | Where |
 | --- | --- |
 | Name, headline, hero statement, bio | `site` (wrap words in `*asterisks*` in `statement` for green italics) |
-| Stats strip under the hero | `stats` |
-| "How I work" steps | `process` |
 | GitHub / GitLab / LinkedIn links | `socials` (set `gitlab` to a username to enable it) |
 | Skills and spoken languages | `skills`, `spokenLanguages` |
 | Pinned projects (shown first) | `featured` |

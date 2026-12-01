@@ -1,25 +1,24 @@
 ---
-import { site, stats } from '../config';
+import { site } from '../config';
 import Icon from './Icon.astro';
 import Socials from './Socials.astro';
 
-const nameLines = site.name.split(' ');
 // *word* → <em>word</em> (input comes from config, escaped first)
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const statement = esc(site.statement).replace(/\*(.+?)\*/g, '<em>$1</em>');
-const ring = 'Machine learning · Data · Analytics · ';
 ---
 
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1 class="display">
-        {nameLines.map((line) => <span>{line}</span>)}
-      </h1>
+<section class="intro" id="top" aria-label="Introduction">
+  <div class="container intro-grid">
+    <div>
+      <h1 class="display">{site.name}</h1>
       <p class="label label--accent hero-role">{site.headline}</p>
       <p class="hero-statement" set:html={statement} />
-      <span class="rule" aria-hidden="true"></span>
-      <p class="hero-sub">{site.subline}</p>
+    </div>
+    <div id="about">
+      <div class="intro-bio">
+        {site.bio.map((p) => <p>{p}</p>)}
+      </div>
       <div class="hero-actions">
         <a class="button button--solid" href="#projects">
           <span>View projects</span>
@@ -28,30 +27,5 @@ const ring = 'Machine learning · Data · Analytics · ';
         <Socials />
       </div>
     </div>
-
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-disc">
-        <span class="hero-initials">{site.initials}</span>
-      </div>
-      <svg class="hero-ring" viewBox="0 0 200 200">
-        <defs>
-          <path id="ring-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path>
-        </defs>
-        <text textLength="486" lengthAdjust="spacing"><textPath href="#ring-path" textLength="486" lengthAdjust="spacing">{ring}{ring}</textPath></text>
-      </svg>
-    </div>
-  </div>
-
-  <div class="container">
-    <ul class="stats" aria-label="Highlights">
-      {
-        stats.map((s) => (
-          <li>
-            <span class="stat-value">{s.value}</span>
-            <span class="stat-label">{s.label}</span>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
