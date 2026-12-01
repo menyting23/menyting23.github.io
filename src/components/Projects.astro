@@ -6,7 +6,8 @@ import ProjectCard from './ProjectCard.astro';
 
 const all = await getProjects();
 const shown = all.slice(0, homeProjectCount);
-const placeholders = Math.max(0, homeProjectCount - shown.length);
+// One "coming soon" card while there are fewer projects than slots (not a row of empty cards).
+const placeholders = shown.length < homeProjectCount ? 1 : 0;
 ---
 
 <section class="section section--tint" id="projects" aria-labelledby="projects-title">

@@ -1,13 +1,11 @@
 ---
 import { site } from '../config';
 import Icon from './Icon.astro';
-const year = new Date().getFullYear();
 const [first, second] = site.initials.split('');
 ---
 
 <header class="site-header">
   <div class="container topbar">
-    <p class="label topbar-tagline">{site.tagline}</p>
     <a class="monogram" href="/#top" aria-label={`${site.name}, back to top`}>
       <span>{first}</span><i aria-hidden="true"></i><span>{second}</span>
     </a>
@@ -17,10 +15,8 @@ const [first, second] = site.initials.split('');
           <li><a href="/#about">About</a></li>
           <li><a href="/#projects">Projects</a></li>
           <li><a href="/#skills">Skills</a></li>
-          <li><a href="/#connect">Connect</a></li>
         </ul>
       </nav>
-      <p class="label topbar-year">Portfolio<br />{year}</p>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
         <span class="icon-sun"><Icon name="sun" size={16} /></span>
         <span class="icon-moon"><Icon name="moon" size={16} /></span>

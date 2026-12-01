@@ -147,10 +147,6 @@ em {
   background: var(--accent);
   margin: 1.1rem 0 1.4rem;
 }
-.rule--light {
-  background: var(--band-ink);
-  opacity: 0.7;
-}
 
 .link-arrow {
   display: inline-flex;
@@ -210,13 +206,10 @@ em {
 /* Top bar */
 .topbar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 1rem;
   padding: 1.1rem 0;
-}
-.topbar-tagline {
-  max-width: 15rem;
 }
 .monogram {
   position: relative;
@@ -260,9 +253,6 @@ em {
 }
 .topbar-right nav a:hover {
   color: var(--ink);
-}
-.topbar-year {
-  text-align: right;
 }
 .theme-toggle {
   display: grid;
@@ -612,64 +602,6 @@ em {
   font-weight: 500;
 }
 
-/* Connect band */
-.connect {
-  background: var(--band);
-  color: var(--band-ink);
-  padding: 4.5rem 0;
-}
-.connect-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 3rem;
-}
-.connect-statement {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 1.08;
-}
-.connect-statement em {
-  color: #9fdcbd;
-}
-.connect-sub {
-  margin-top: 1rem;
-  opacity: 0.75;
-}
-.connect-links {
-  display: grid;
-  gap: 0.9rem;
-}
-.connect-links a {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 1.1rem 1.3rem;
-  border: 1px solid rgb(244 241 234 / 0.3);
-  text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-.connect-links a:hover {
-  background: rgb(244 241 234 / 0.08);
-  border-color: rgb(244 241 234 / 0.7);
-}
-.connect-links a > svg:last-child {
-  transition: transform 0.2s;
-}
-.connect-links a:hover > svg:last-child {
-  transform: translateX(4px);
-}
-.connect-links .label {
-  display: block;
-  font-size: 0.66rem;
-  opacity: 0.7;
-}
-.connect-value {
-  display: block;
-  font-size: 0.98rem;
-}
-
 /* Footer */
 .site-footer {
   padding: 1.75rem 0;
@@ -701,17 +633,7 @@ em {
 }
 
 /* Responsive */
-@media (max-width: 1020px) {
-  .topbar-year {
-    display: none;
-  }
-}
-
 @media (max-width: 860px) {
-  .topbar {
-    grid-template-columns: auto 1fr;
-  }
-  .topbar-tagline,
   .topbar-right nav {
     display: none;
   }
@@ -726,9 +648,6 @@ em {
   }
   .aside-text {
     max-width: none;
-  }
-  .connect-grid {
-    grid-template-columns: 1fr;
   }
 }
 

@@ -7,7 +7,6 @@ export const site = {
   url: 'https://menyting23.github.io',
   name: 'Menila Ting',
   initials: 'MT',
-  tagline: 'Machine learning · Data engineering',
   headline: 'Machine Learning & Data Engineer',
   /** Hero statement. Wrap words in *asterisks* to set them in italic serif. */
   statement: 'Turning messy data into *decisions* businesses can *act on*.',
@@ -119,7 +118,7 @@ export const featured: FeaturedProject[] = [
 ];
 
 /** Number of projects shown on the home page; all of them are on /projects. */
-export const homeProjectCount = 3;
+export const homeProjectCount = 6;
 
 /** Also list other public repos automatically (newest first), after the featured ones. */
 export const autoInclude = {
