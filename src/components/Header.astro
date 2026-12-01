@@ -1,5 +1,5 @@
 ---
-import { site } from '../config';
+import { site, socials } from '../config';
 import Icon from './Icon.astro';
 const [first, second] = site.initials.split('');
 ---
@@ -12,11 +12,32 @@ const [first, second] = site.initials.split('');
     <div class="topbar-right">
       <nav aria-label="Primary">
         <ul>
-          <li><a href="/#about">About</a></li>
           <li><a href="/#projects">Projects</a></li>
           <li><a href="/#skills">Skills</a></li>
         </ul>
       </nav>
+      <ul class="topbar-social">
+        {
+          socials.github && (
+            <li>
+              <a href={`https://github.com/${socials.github}`} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size={15} />
+                <span>GitHub</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          socials.linkedin && (
+            <li>
+              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+                <Icon name="linkedin" size={15} />
+                <span>LinkedIn</span>
+              </a>
+            </li>
+          )
+        }
+      </ul>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
         <span class="icon-sun"><Icon name="sun" size={16} /></span>
         <span class="icon-moon"><Icon name="moon" size={16} /></span>

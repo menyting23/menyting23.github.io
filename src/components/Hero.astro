@@ -1,7 +1,5 @@
 ---
 import { site } from '../config';
-import Icon from './Icon.astro';
-import Socials from './Socials.astro';
 
 // *word* → <em>word</em> (input comes from config, escaped first)
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -15,16 +13,9 @@ const statement = esc(site.statement).replace(/\*(.+?)\*/g, '<em>$1</em>');
       <p class="label label--accent hero-role">{site.headline}</p>
       <p class="hero-statement" set:html={statement} />
     </div>
-    <div id="about">
+    <div>
       <div class="intro-bio">
         {site.bio.map((p) => <p>{p}</p>)}
-      </div>
-      <div class="hero-actions">
-        <a class="button button--solid" href="#projects">
-          <span>View projects</span>
-          <Icon name="arrow" size={16} />
-        </a>
-        <Socials />
       </div>
     </div>
   </div>
