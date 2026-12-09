@@ -106,6 +106,16 @@ export interface FeaturedProject {
 
 export const featured: FeaturedProject[] = [
   {
+    repo: 'github:menyting23/job-tracker',
+    title: 'Job Tracker',
+    kind: 'Job search analytics & discovery',
+    description:
+      'Tracks job applications through the hiring pipeline and finds new openings every day. It pulls postings from 25 company job boards and LinkedIn alerts, scores them against my CV with embeddings and an LLM, and sends the best matches to Telegram, where I can log applications by replying. A dashboard shows response rates, the funnel, and which skills matched jobs ask for that my CV is missing.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'LLM', 'Streamlit'],
+    demo: 'https://job-tracker-dash.streamlit.app/',
+    image: '/projects/job-tracker.jpg',
+  },
+  {
     repo: 'github:menyting23/reading-room',
     title: 'The Reading Room',
     kind: 'Reading journal web app',
