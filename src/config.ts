@@ -132,6 +132,7 @@ export const featured: FeaturedProject[] = [
     description:
       'Plans how to load delivery trucks: pick a truck and a customer’s packages, and a greedy 3D bin-packing engine works out a stable loading plan (rotation limits, full base support, safety margins). The result is shown as an interactive 3D view. Originally built for a packaging company and later modernised.',
     tags: ['Python', 'Optimization', 'Dash / Plotly', 'Strapi', 'PostgreSQL'],
+    demo: 'https://cargo-fit-demo.onrender.com/',
     image: '/projects/cargo-fit.jpg',
   },
 ];
